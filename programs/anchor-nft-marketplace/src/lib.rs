@@ -27,4 +27,12 @@ pub mod anchor_nft_marketplace {
         ctx.accounts.receive_nft()?;
         ctx.accounts.receive_rewards()
     }
+
+    pub fn buy_with_token(ctx: Context<BuyWithToken>) -> Result<()> {
+        ctx.accounts.pay_with_tokens()
+    }
+
+    pub fn delist(ctx: Context<Delist>) -> Result<()> {
+        ctx.accounts.cancel_listing()
+    }
 }
