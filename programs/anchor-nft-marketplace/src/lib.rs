@@ -1,3 +1,4 @@
+#![allow(unexpected_cfgs, deprecated, ambiguous_glob_reexports)]
 use anchor_lang::prelude::*;
 
 pub mod constants;
@@ -15,5 +16,9 @@ pub mod anchor_nft_marketplace {
 
     pub fn initialize(ctx: Context<Initialize>, name: String, fee: u16) -> Result<()> {
         ctx.accounts.initialize(name, fee, &ctx.bumps)
+    }
+
+    pub fn list(ctx: Context<List>, price: u64) -> Result<()> {
+        ctx.accounts.create_listing(price, &ctx.bumps)
     }
 }
